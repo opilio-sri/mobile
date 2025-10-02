@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Opilio Situational Bible — Mobile</title>
+  <link rel="stylesheet" href="style.css" />
+    <link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="logo-192.png">
+<meta name="theme-color" content="#071028">
+
+</head>
+<body>
+  <div class="sb-app" role="application" aria-label="Situational Bible (mobile-first)">
+    <!-- Top bar -->
+    <header class="sb-topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">♰</div>
+        <div class="brand-text">
+          <div class="brand-title">Opilio Situational Bible</div>
+          <div class="brand-sub">Verses for your moment — Catholic, deep, simple</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <select id="languageSelect" class="lang-select" title="Choose language" aria-label="Choose language"></select>
+        <button id="openMoodsBtn" class="icon-btn" title="Open moods" aria-label="Open moods">📖</button>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="sb-main">
+      <h2 id="mainTitle" class="main-title">Choose a mood to begin</h2>
+      <div id="mainSubtitle" class="main-sub">We'll show a Bible verse that fits what you're feeling — then you can skip to the next.</div>
+
+      <section class="verse-card" aria-live="polite">
+        <div class="verse-inner" id="verseInner">
+          <div class="verse-text" id="verseText">
+            <em class="muted">No mood selected yet. Tap the book icon to choose a mood.</em>
+          </div>
+          <div class="verse-ref" id="verseRef"></div>
+
+          <div id="prayerArea" class="prayer-area">
+            <button id="prayerToggle" class="prayer-toggle" aria-expanded="false" style="display:none">Show Prayer</button>
+            <div id="prayerBox" class="prayer-box" style="display:none"></div>
+          </div>
+        </div>
+
+          
+          <!-- Saved modal -->
+<div id="savedModal" class="sb-modal hidden" role="dialog" aria-modal="true" aria-label="Saved verses">
+  <div class="sb-modal-content">
+    <div class="modal-header">
+      <h3>Saved verses</h3>
+      <button id="closeSaved" class="icon-btn" aria-label="Close saved">✕</button>
+    </div>
+    <div id="savedList" class="saved-list"></div>
+  </div>
+</div>
+
+          
+          
+        <div class="controls-row">
+          <button id="prevBtn" class="big-btn secondary">← Previous</button>
+          <button id="nextBtn" class="big-btn">Next →</button>
+        </div>
+
+        <div class="quick-row">
+          <button id="copyBtn" class="icon-btn" title="Copy verse" aria-label="Copy verse">📋</button>
+          <button id="saveBtn" class="icon-btn" title="Save verse (local)" aria-label="Save verse">💾</button>
+          <button id="shareBtn" class="icon-btn" title="Share" aria-label="Share">🔗</button>
+          <button id="randomBtn" class="icon-btn" title="Surprise me" aria-label="Random verse">🎲</button>
+        </div>
+      </section>
+
+      <div class="saved-row">
+        <button id="viewSaved" class="big-btn secondary">View Saved</button>
+        <div id="savedCount" class="saved-count">0 verses</div>
+      </div>
+
+        <footer class="note">
+
+      </footer>
+      <footer class="note">
+        Prototype: all verses are pulled from common Catholic translations (sometimes the verses are shortend in german or Italian). In future versions we will implement new Prayers and many more interessting features as well as fixing the saving bug. Also, the German translation is currently not always from the Catholic Bible but we are deeply working on changing that. Version v0.1.7 is set to release in a few weeks, stay tuned!
+
+      </footer>
+        <footer class="note">
+Want to support us? Follow us on Instagram and X @societas_reginae_immaculatae
+      </footer>
+        <footer class="note">
+v.0.1.5 | Mobile Version 
+      </footer>
+    </main>
+
+    <!-- bottom bar (for quick nav on mobile) -->
+    <nav class="sb-bottombar" aria-hidden="false">
+      <button id="openMoodsBottom" class="nav-btn" aria-label="Open moods">Moods</button>
+      <button id="openSavedBottom" class="nav-btn" aria-label="Open saved">Saved</button>
+      <button id="openInfoBottom" class="nav-btn" aria-label="Open info">Info</button>
+    </nav>
+  </div>
+
+  <!-- Moods modal / drawer -->
+  <div id="moodsModal" class="sb-modal hidden" role="dialog" aria-modal="true" aria-label="Pick a mood">
+    <div class="sb-modal-content">
+      <div class="modal-header">
+        <h3>Select a mood</h3>
+        <button id="closeMoods" class="icon-btn" title="Close moods" aria-label="Close moods">✕</button>
+      </div>
+      <p class="muted">Tap a mood to see supporting verses. Swipe or press outside to close.</p>
+      <div id="moodsList" class="moods-grid" role="list"></div>
+      <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end">
+        <button id="closeMoodsBottom" class="big-btn secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
