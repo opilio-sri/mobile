@@ -64,15 +64,19 @@ html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#0814
 .big-btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--muted)}
 .quick-row{display:flex;gap:8px;justify-content:space-between}
 
-/* Saved row */
+/* Saved row and split btn */
 .saved-row{display:flex;align-items:center;gap:12px;justify-content:space-between}
 .saved-count{color:var(--muted);font-size:13px}
+
+.split-btn{display:flex;gap:0;width:220px}
+.split-btn .split-left{border-radius:12px 0 0 12px;padding-left:16px;padding-right:8px}
+.split-btn .split-right{border-radius:0 12px 12px 0;padding-left:8px;padding-right:16px}
 
 /* Bottombar */
 .sb-bottombar{display:flex;justify-content:space-around;padding:8px 0;background: linear-gradient(180deg, rgba(0,0,0,0.02), rgba(255,255,255,0.01));border-top:1px solid rgba(255,255,255,0.02)}
 .nav-btn{background:none;border:none;color:#eaf6ff;font-size:14px;padding:6px;cursor:pointer}
 
-/* Modal (moods) */
+/* Modal (moods & saints) */
 .sb-modal{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:linear-gradient(180deg, rgba(0,0,0,0.35), rgba(0,0,0,0.55));z-index:999}
 .sb-modal.hidden{display:none}
 .sb-modal-content{width:100%;max-width:680px;background:var(--panel);border-radius:14px;padding:14px;box-shadow:0 12px 40px rgba(2,6,23,0.7);border:1px solid rgba(255,255,255,0.03)}
@@ -107,29 +111,3 @@ html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#0814
   .moods-grid{grid-template-columns:1fr 1fr}
   .sb-bottombar{display:none}
 }
-
-
-
-
-.saved-list {
-  margin-top: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-height: 60vh;
-  overflow-y: auto;
-}
-.saved-item {
-  background: rgba(255,255,255,0.03);
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid rgba(255,255,255,0.05);
-  font-size: 14px;
-  line-height: 1.4;
-}
-.saved-item .ref {
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 4px;
-}
-
